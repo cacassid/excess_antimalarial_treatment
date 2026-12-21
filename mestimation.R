@@ -178,9 +178,6 @@ m_est_mi <- function(input_dat, cov_names, init) {
 
 
 
-stacked_boots <- read.csv("/nas/longleaf/home/cacassid/ondemand/data/sys/myjobs/projects/default/64/stacked_boots03JAN26.csv")
-
-stacked_boots <- stacked_boots %>% filter(Replicate<=100)
 
 
 stacked_boots <- stacked_boots %>%
@@ -202,6 +199,8 @@ ss <- stacked_boots %>%
   group_by(.imp, Replicate) %>%
   summarize(n=n())
 
+### Go through each replicate, try various combinations of initial values, if converged, then keep, otherwise, try next set of values
+                             
 #round 1
 nboot <- max(stacked_boots$Replicate)
 results <- NULL
@@ -980,21 +979,4 @@ converged88 <- results88 %>% filter(warning_message=="")
 
 
 
-############### combine all converged M, B combinations
-
-converged_names <- paste0("converged", c("", 2:88))
-converged_all <- do.call(rbind, mget(converged_names))
-
-write.csv(converged_all, "/nas/longleaf/home/cacassid/ondemand/data/sys/myjobs/projects/default/64/converged_all16JUL26_1.csv")
-
-
-nrow(converged_all) 
-
-################# Corrected prevalence
-
-pointest <- mean(converged_all$X2)
-pointest
-
-avg_spec <- mean(converged_all$avg_sp)
-avg_spec
 
