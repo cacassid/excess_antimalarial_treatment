@@ -1,4 +1,5 @@
 #Multiple imputation functions for MIS and STAR data
+#return data frames with stacked imputed data sets for each study population
 
 library(haven)
 library(tidyverse)
@@ -6,16 +7,7 @@ library(mice)
 
 
 
-#read in MIS data 
-children_mems <- read.csv("/nas/longleaf/home/cacassid/ondemand/data/sys/myjobs/projects/default/64/children_mems08AUG25.csv")
-
-#read in STAR data
-aresp <- read_sas("/nas/longleaf/home/cacassid/ondemand/data/sys/myjobs/projects/default/64/aresp2024.sas7bdat")
-
-#read in MIS cluster altitude
-altitude <- read.csv("/nas/longleaf/home/cacassid/ondemand/data/sys/myjobs/projects/default/64/mis_altitude.csv")
-##### Notes:
-#Decided that two stage imputation for MIS was unnecessary on 9/29/25
+#file paths removed for code sharing
 
 
 ######################################################################
@@ -99,7 +91,7 @@ impute_MIS <- function(data, M, iters){
 }
 
 #test
-imps_mis <- impute_MIS(children_mems, 50, 10)
+imps_mis <- impute_MIS(children_mems, 50, 30)
 
 
 ######################################################################
@@ -155,7 +147,7 @@ impute_STAR <- function(data, M, iters){
 }
 
 #test
-imps_star <- impute_STAR(aresp, 50, 10)
+imps_star <- impute_STAR(aresp, 50, 30)
 
 
 
