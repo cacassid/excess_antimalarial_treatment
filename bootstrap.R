@@ -3,7 +3,7 @@
 library(haven)
 library(tidyverse)
 
-##### Notes: 
+##### Notes about MIS: 
 #Strata = region (h=1,...,H=16) HV022
 #PSUs = clusters HV021
 #PSU weights CLUSTER_WT
@@ -103,16 +103,10 @@ boot_STAR <- function(data, nboot){
 
 
 
-#do 10 bootstraps for now with imputed data (50 imps)
 
-imps_star <- read.csv("/nas/longleaf/home/cacassid/ondemand/data/sys/myjobs/projects/default/64/imps_star19DEC25.csv")
-imps_mis <- read.csv("/nas/longleaf/home/cacassid/ondemand/data/sys/myjobs/projects/default/64/imps_mis19DEC25.csv")
+#removed file paths for code sharing
 
-# Prepare data
-star_alt <- read.csv("/nas/longleaf/home/cacassid/ondemand/data/sys/myjobs/projects/default/64/star_alt2.csv")
-
-
-
+#clean up imputed data, dat = STAR, external_dat = MIS
 dat <- imps_star %>% 
   left_join(star_alt, by="village") %>%
   #filter(!is.na(mrdt_chw)&!is.na(sameprob_yn_chw)&!is.na(abxtx_yn_chw)&!is.na(malariatx_yn_chw)&!is.na(sex_chw)) %>%
@@ -150,8 +144,7 @@ external_dat <- imps_mis %>%
 
 
 
-
-M <- max(imps_star$.imp)
+#bootstrap each imputed data set
 
 boot_star_all <- NULL
 
@@ -187,9 +180,6 @@ table(boot_mis_all$.imp, boot_mis_all$Replicate)
 
 
 stacked_boots <-rbind(boot_star_all, boot_mis_all2) 
-
-write.csv(stacked_boots, "/nas/longleaf/home/cacassid/ondemand/data/sys/myjobs/projects/default/64/stacked_boots03JAN26.csv")
-
 
 
 
